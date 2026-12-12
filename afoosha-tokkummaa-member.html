@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="am">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Afoosha Tokkummaa — የአባላት መግቢያ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',sans-serif; background:#f4f7f6; color:#0f172a; }
+    .wrap { max-width:980px; margin:24px auto; padding:0 18px 48px; }
+    .hero { background:linear-gradient(120deg,#06221c,#0d4b3e,#15735e); color:#fff; border-radius:18px; padding:24px; margin-bottom:18px; }
+    .hero h1 { margin:4px 0 6px; font-size:22px; }
+    .hero p { margin:0; font-size:12.5px; color:#d1fae5; max-width:680px; }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:20px; margin-bottom:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    input { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font:inherit; font-size:13px; }
+    .btn { border:0; border-radius:10px; padding:10px 16px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; background:#0d4b3e; color:#fff; }
+    .pill { font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:99px; display:inline-block; }
+    .pill-green { background:#ecfdf5; color:#0f9d58; }
+    .pill-amber { background:#fffbeb; color:#d97706; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td { text-align:left; padding:9px; border-bottom:1px solid #e2e8f0; }
+    @media (max-width:700px) { .grid-3 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div style="font-size:11px;font-weight:800;color:#6ee7b7;">የአባላት መግቢያ ገጽ • MEMBER PORTAL</div>
+      <h1>አፎሻ ቶኩማ — የጋራ መረዳጃ እና የድጋፍ ማዕከል</h1>
+      <p>አባላት የሚመዘገቡበት፣ ወርሃዊ መዋጮ የሚያስገቡበት እና የአባልነት ሁኔታቸውን የሚከታተሉበት ገጽ።</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">ወርሃዊ መዋጮ መዝግብ</h2>
+      <form onsubmit="addContrib(event)" class="grid-3">
+        <input id="aName" required placeholder="የአባል ስም" />
+        <input id="aAmt" type="number" required value="500" min="50" />
+        <button type="submit" class="btn">+ መዋጮ አክል</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">የአፎሻ አባላት መዝገብ</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>አባል</th><th>ስልክ</th><th>መዋጮ (ETB)</th><th>ሁኔታ</th></tr></thead>
+          <tbody id="aBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="./kora-shared-store.js"></script>
+  <script>
+    function render() {
+      const s = KoraStore.get();
+      if (!s.siteActive.afoosha_tokkummaa) {
+        document.querySelector('.wrap').innerHTML = '<div class="card"><h2>ይህ ገጽ በጊዜያዊነት ተቋርጧል።</h2></div>';
+        return;
+      }
+      const rows = s.members.filter(m => m.platform === 'afoosha_tokkummaa');
+      document.getElementById('aBody').innerHTML = rows.map(m => `
+        <tr>
+          <td><b>${m.name}</b></td>
+          <td>${m.phone}</td>
+          <td>ETB ${Number(m.contrib || 0).toLocaleString()}</td>
+          <td><span class="pill ${m.status === 'approved' ? 'pill-green' : 'pill-amber'}">${m.status === 'approved' ? 'APPROVED (ጸድቋል)' : 'PENDING (በመጠባበቅ ላይ)'}</span></td>
+        </tr>
+      `).join('');
+    }
+    function addContrib(e) {
+      e.preventDefault();
+      const s = KoraStore.get();
+      const name = document.getElementById('aName').value.trim();
+      const amt = Number(document.getElementById('aAmt').value || 0);
+      const found = s.members.find(m => m.platform === 'afoosha_tokkummaa' && m.name.toLowerCase() === name.toLowerCase());
+      if (found) found.contrib = (found.contrib || 0) + amt;
+      else s.members.unshift({ id: Date.now(), name, phone: '+251 911 555000', platform: 'afoosha_tokkummaa', lang: 'am', status: 'pending', isPro: false, contrib: amt });
+      KoraStore.set(s);
+      e.target.reset();
+      render();
+      alert('መዋጮዎ ተመዝግቧል። በአድሚን ሲረጋገጥ ይጸድቃል።');
+    }
+    render();
+  </script>
+</body>
+</html>

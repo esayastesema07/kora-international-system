@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="am">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ቶኩማ ወጣቶች ሁለገብ ኃላፊነቱ የተወሰነ ህብረት ሥራ ማህበር</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f4f6fb; --surface:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --royal:#132957; --gold:#d4a644; --green:#0f9d58; --amber:#d97706; }
+    body { margin:0; font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:980px; margin:24px auto; padding:0 18px 48px; }
+    .hero { background:linear-gradient(120deg,#09152e,#132957,#1c3d82); color:#fff; border-radius:18px; padding:24px; margin-bottom:18px; }
+    .hero h1 { margin:4px 0 6px; font-size:22px; }
+    .hero p { margin:0; font-size:12.5px; color:#cbd5e1; max-width:680px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    label { display:block; font-size:12px; font-weight:700; margin-bottom:4px; color:#334155; }
+    input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; font-size:13px; margin-bottom:12px; }
+    .btn { border:0; border-radius:10px; padding:10px 16px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .btn-gold { background:linear-gradient(135deg,#d4a644,#f2cf7e); color:#081226; }
+    .pill { font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:99px; display:inline-block; }
+    .pill-green { background:#ecfdf5; color:#0f9d58; }
+    .pill-amber { background:#fffbeb; color:#d97706; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td { text-align:left; padding:9px; border-bottom:1px solid var(--line); }
+    @media (max-width:700px) { .grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div style="font-size:11px;font-weight:800;color:#f2cf7e;">የአባላት መግቢያ ገጽ • MEMBER PORTAL</div>
+      <h1>ቶኩማ ወጣቶች ሁለገብ ኃላፊነቱ የተወሰነ ህብረት ሥራ ማህበር</h1>
+      <p>አባላት የሚመዘገቡበት፣ መተዳደሪያ ደንብ የሚስማሙበት፣ የቁጠባ ክፍያ የሚያስገቡበት እና የአባልነት ሁኔታቸውን የሚከታተሉበት ገጽ። (የማጽደቅ ስልጣን የአድሚን ብቻ ነው)</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">የአባልነት ምዝገባ እና የመጀመሪያ ቁጠባ ክፍያ</h2>
+      <form onsubmit="registerMember(event)">
+        <div class="grid-2">
+          <div><label>ሙሉ ስም *</label><input id="mName" required placeholder="ለምሳሌ፡ አበበ ከበደ" /></div>
+          <div><label>ስልክ ቁጥር *</label><input id="mPhone" required placeholder="+251 9..." /></div>
+          <div><label>የተከፈለው መጠን (ETB) *</label><input id="mAmt" type="number" required value="2500" min="100" /></div>
+          <div><label>የክፍያ ማጣቀሻ (Ref / FT) *</label><input id="mRef" required placeholder="FT26346ABC" /></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">
+          <input type="checkbox" id="mAgree" required style="width:auto;margin:0;" /> የማህበሩን መተዳደሪያ ደንብ ተስማምቻለሁ።
+        </label>
+        <div style="margin-top:12px;">
+          <button type="submit" class="btn btn-gold">ምዝገባ እና ክፍያ ላክ</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">የአባላት ሁኔታ እና የቁጠባ መዝገብ</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ስም</th><th>ስልክ</th><th>ቁጠባ / መዋጮ</th><th>ሁኔታ</th></tr></thead>
+          <tbody id="tokBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="./kora-shared-store.js"></script>
+  <script>
+    function render() {
+      const s = KoraStore.get();
+      if (!s.siteActive.tokkumaa_association) {
+        document.querySelector('.wrap').innerHTML = '<div class="card"><h2>ይህ ገጽ በጊዜያዊነት ተቋርጧል።</h2></div>';
+        return;
+      }
+      const rows = s.members.filter(m => m.platform === 'tokkumaa_association');
+      document.getElementById('tokBody').innerHTML = rows.map(m => `
+        <tr>
+          <td><b>${m.name}</b></td>
+          <td>${m.phone}</td>
+          <td>ETB ${Number(m.contrib || 0).toLocaleString()}</td>
+          <td><span class="pill ${m.status === 'approved' ? 'pill-green' : 'pill-amber'}">${m.status === 'approved' ? 'APPROVED (ጸድቋል)' : 'PENDING (በመጠባበቅ ላይ)'}</span></td>
+        </tr>
+      `).join('');
+    }
+    function registerMember(e) {
+      e.preventDefault();
+      const s = KoraStore.get();
+      const amt = Number(document.getElementById('mAmt').value || 0);
+      s.members.unshift({
+        id: Date.now(),
+        name: document.getElementById('mName').value.trim(),
+        phone: document.getElementById('mPhone').value.trim(),
+        platform: 'tokkumaa_association',
+        lang: 'am',
+        status: 'pending',
+        isPro: false,
+        contrib: amt
+      });
+      KoraStore.set(s);
+      e.target.reset();
+      render();
+      alert('ምዝገባዎ ተልኳል። አድሚን ሲያረጋግጠው ወደ APPROVED ይቀየራል።');
+    }
+    render();
+  </script>
+</body>
+</html>
