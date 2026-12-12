@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="am">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afoosha Tokkummaa — Portal v4</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+    :root{
+      --bg:#f2f6fb;--card:#ffffff;--ink:#0f1b38;--muted:#687694;--line:#e1e8f5;
+      --brand:#1d5fd6;--brand-2:#0ea5a4;--brand-soft:#eaf2ff;--ok:#159969;--ok-soft:#e6f7f0;
+      --warn:#c97a16;--warn-soft:#fff3e0;--bad:#cf3d3d;--bad-soft:#fdecec;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 90% 0%,#dce9ff 0%,transparent 38%),var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:14px}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:800;font-size:17px;color:var(--ink)}
+    .brand-badge{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:16px;font-weight:800;flex-shrink:0}
+    .brand small{display:block;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;color:var(--muted)}
+    .top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    select,button,input,textarea{font:inherit}
+    .lang-sel,.btn-ghost,.btn-primary,.btn-sm,.btn-ok,.btn-warn{border-radius:9px;cursor:pointer;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+    .lang-sel{padding:7px 10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:12px}
+    .btn-ghost{padding:8px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:12px}
+    .btn-ghost.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+    .btn-primary{padding:10px 16px;border:0;background:linear-gradient(120deg,var(--brand),#2c7be5);color:#fff;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(29,95,214,.25)}
+    .btn-primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+    .btn-sm{padding:6px 10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:11.5px}
+    .btn-ok{padding:6px 10px;border:0;background:var(--ok-soft);color:var(--ok);font-weight:700;font-size:11.5px}
+    .btn-warn{padding:6px 10px;border:0;background:var(--warn-soft);color:var(--warn);font-weight:700;font-size:11.5px}
+    .container{max-width:1180px;margin:0 auto;padding:24px 18px 48px}
+    .hero{background:linear-gradient(125deg,#0d1b3e 0%,#17356e 60%,#126e82 100%);color:#fff;border-radius:20px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 16px 36px rgba(15,27,56,.14);margin-bottom:20px}
+    .hero h1{margin:6px 0 8px;font-family:Manrope,sans-serif;font-size:25px;letter-spacing:-.5px}
+    .hero p{margin:0;max-width:660px;color:#d6e4ff;font-size:13px;line-height:1.6}
+    .kicker{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+    .fee-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 18px;min-width:250px}
+    .fee-box small{display:block;color:#c9dcff;font-size:11px}
+    .fee-box b{display:block;font-family:Manrope,sans-serif;font-size:22px;margin:3px 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 22px rgba(15,27,56,.04);margin-bottom:18px}
+    .card h2{margin:0 0 6px;font-family:Manrope,sans-serif;font-size:18px}
+    .sub{margin:0 0 16px;color:var(--muted);font-size:12.5px}
+    .warning-banner{background:var(--warn-soft);border:1px solid #f3cf93;color:#6e4307;padding:12px 14px;border-radius:12px;font-size:12.5px;margin-bottom:14px;display:flex;align-items:flex-start;gap:10px}
+    .news-board{background:linear-gradient(135deg,#eef5ff,#f5faff);border:1px solid #c9dcfb;border-radius:14px;padding:15px 16px;margin-bottom:18px}
+    .news-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .news-head b{font-size:13.5px;color:#112a5e}
+    .readonly-tag{font-size:10px;font-weight:800;letter-spacing:.6px;background:#dce8ff;color:#1d5fd6;padding:3px 8px;border-radius:20px}
+    .news-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+    .news-item b{display:block;font-size:12.5px;color:var(--ink)}
+    .news-item p{margin:3px 0 4px;font-size:12px;color:#3b4b6b;line-height:1.5}
+    .news-item small{font-size:10.5px;color:var(--muted)}
+    .doc-box{border:1px solid var(--line);background:#f9fbff;border-radius:12px;padding:14px;margin-bottom:14px}
+    .doc-box ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.65;color:#263554}
+    .check-row{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:10px;background:var(--brand-soft);border:1px solid #c7dafc;margin-bottom:14px;font-size:12.5px;font-weight:600}
+    .check-row input{margin-top:2px;width:16px;height:16px;accent-color:var(--brand)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .field{margin-bottom:12px}
+    .field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#253352}
+    .field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+    .photo-preview{margin-top:8px;width:96px;height:96px;border-radius:12px;object-fit:cover;border:2px solid var(--line);display:none}
+    .photo-preview.show{display:block}
+    .pay-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fafcff}
+    .pay-card b{display:block;font-size:14px;color:var(--brand)}
+    .pay-card span{display:block;font-size:11.5px;color:var(--muted);margin:2px 0 8px}
+    .acct-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eef3fc;padding:6px 9px;border-radius:8px;margin-bottom:8px}
+    .acct-num{font-family:monospace;font-size:12.5px;font-weight:700;word-break:break-all}
+    .pay-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .ussd-chip{font-family:monospace;font-size:11px;background:#f3f5fa;border:1px solid var(--line);padding:4px 7px;border-radius:7px;color:#33415c}
+    .status-pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+    .st-pending{background:var(--warn-soft);color:var(--warn)}
+    .st-approved{background:var(--ok-soft);color:var(--ok)}
+    .st-overdue{background:var(--bad-soft);color:var(--bad)}
+    .lock-screen{text-align:center;padding:34px 18px;border:1px dashed #c7d4ec;border-radius:16px;background:#fafcff}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+    .stat{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:14px}
+    .stat small{display:block;color:var(--muted);font-size:11.5px}
+    .stat b{display:block;font-family:Manrope,sans-serif;font-size:19px;margin-top:4px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+    th{font-size:11px;text-transform:uppercase;color:var(--muted)}
+    .modal-bg{position:fixed;inset:0;background:rgba(10,18,40,.55);display:none;place-items:center;padding:16px;z-index:40}
+    .modal-bg.open{display:grid}
+    .modal{background:#fff;border-radius:16px;max-width:540px;width:100%;padding:20px;box-shadow:0 20px 45px rgba(0,0,0,.28);max-height:92vh;overflow-y:auto}
+    .hidden{display:none !important}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f1b38;color:#fff;padding:10px 16px;border-radius:10px;font-size:12.5px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:92vw;text-align:center}
+    .toast.show{opacity:1}
+    @media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:780px){.grid-2,.grid-3,.stats{grid-template-columns:1fr}}
+
+    .thumb-img{width:46px;height:46px;border-radius:9px;object-fit:cover;border:1.5px solid var(--line);cursor:zoom-in;background:#f4f7fc;transition:.15s}
+    .thumb-img:hover{transform:scale(1.06);border-color:var(--brand)}
+    .lightbox-bg{position:fixed;inset:0;background:rgba(8,14,32,.84);display:none;place-items:center;padding:18px;z-index:60}
+    .lightbox-bg.open{display:grid}
+    .lightbox-box{background:#fff;border-radius:16px;padding:14px;max-width:92vw;max-height:92vh;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+    .lightbox-box img{max-width:86vw;max-height:76vh;border-radius:10px;object-fit:contain;background:#0f1b38}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">AT</div>
+      <div>
+        <span id="t_brandTitle">Afoosha Tokkummaa</span>
+        <small id="t_brandSub">ራሱን የቻለ የአፎሻ (እድር) የአባላት እና የክፍያ ገጽ • v4</small>
+      </div>
+    </div>
+    <div class="top-right">
+      <select class="lang-sel" id="langSelect" aria-label="Language">
+        <option value="am" selected>አማርኛ (AM)</option>
+        <option value="om">Afaan Oromoo (OM)</option>
+        <option value="en">English (EN)</option>
+      </select>
+      <button class="btn-ghost active" id="navMemberBtn" onclick="switchPortal('member')">👤 Member Portal</button>
+      <button class="btn-ghost" id="navAdminBtn" onclick="switchPortal('admin')">🛡️ Site Admin</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+          <span class="kicker" id="t_kicker">✦ AFOOSHA TOKKUMMAA • KYC + GRACE WINDOW + Iddir</span>
+        </div>
+        <h1 id="t_heroTitle">የአፎሻ ቶኩማ (እድር) የአባላት መግቢያ እና የክፍያ ማዕከል</h1>
+        <p id="t_heroDesc">
+          አዲስ አባል ደንቡን አንብቦ ከተስማማና በGoogle/Gmail ከተገናኘ በኋላ የፋይዳ ወይም የቀበሌ መታወቂያ ቁጥር፣ የመታወቂያ ፎቶ እና የራስ ሰልፊ ፎቶ ያስገባል። የመመዝገቢያ ክፍያ በባንክ ወይም በTelebirr ኮፒ በማድረግ ይከፈላል፣ ደረሰኝ አፕሎድ ተደርጎ Admin ሲያጸድቅ ወደ ውስጥ ይገባል፤ ወርሃዊ ክፍያ እና ቅጣት ሲከፈል Admin ሲያጸድቅ ወዲያውኑ በቴብሉ ውስጥ ይመዘገባል።
+        </p>
+      </div>
+      <div class="fee-box">
+        <small id="t_regFeeLabel">የመመዝገቢያ ክፍያ (Registration Fee)</small>
+        <b id="regFeeDisplay">ETB 500.00</b>
+        <small id="t_monthlyFeeLabel">ወርሃዊ፡ ETB 300.00 • የ1 ጊዜ ቅጣት (ቀን 6–30)፡ ETB 150.00</small>
+      </div>
+    </section>
+
+    <!-- ==================== MEMBER FLOW ==================== -->
+    <div id="memberPortal">
+      <!-- STEP 1: MANDATORY RULES & CONSENT -->
+      <div class="card" id="stepRulesCard">
+        <h2 id="t_step1Title">ደረጃ 1፡ የመተዳደሪያ ደንብ ማንበብ እና መስማማት (ግዴታ)</h2>
+        <p class="sub">ከመመዝገብዎ በፊት የአፎሻውን መተዳደሪያ ደንብ ሰነድ ማንበብ እና መስማማትዎን ማረጋገጥ ግዴታ ነው።</p>
+
+        <div class="warning-banner">
+          <span>⚠️</span>
+          <div><b>ማስጠንቀቂያ፡</b> ደንቡን ሳያነቡ መመዝገብ አይቻልም። ሙሉ በሙሉ አንብበው ከተስማሙ በኋላ ብቻ የምዝገባ ቅጽ ይከፈታል።</div>
+        </div>
+
+        <div class="doc-box">
+          <h3 style="margin:0 0 10px">📄 የአፎሻ ቶኩማ የመተዳደሪያ ደንብ እና ቃል ኪዳን (Rules &amp; Bylaws Document)</h3>
+          <ul>
+            <li>በወሩ ከ<b>1–5ኛ ቀን</b> በማለፊያ ጊዜ (Grace Period) መክፈል ይቻላል፤ <b>ከ6–30ኛ ቀን</b> ቀኑ በማለፉ አንድ ጊዜ ብቻ የቅጣት ክፍያ ይታከላል (ለምሳሌ፡ 300 + 150 = <b>450 ብር</b>)።</li>
+            <li>አባላት አካውንት ሲመርጡ ቁጥሩን <b>Copy</b> ማድረግ፣ ወደ <b>Account / App</b> መግባት፣ ወይም App ከሌለ <b>USSD (*127#, *889#, *901#)</b> መጠቀም ይችላሉ።</li>
+            <li>ከከፈሉ በኋላ <b>Screenshot</b> አስገብተው <b>Submit</b> ሲሉ Admin እስኪያጸድቅ ይጠብቃል፤ ሲጸድቅ ወዲያውኑ ሰንጠረዥ ላይ ይመዘገባል።</li>
+            <li>አባላት የራሳቸውን ስም፣ የተከፈለውንና የቀረውን ሂሳብ፣ የክፍያ ሰንጠረዥ እና የአድሚን መረጃ <b>ማየት ብቻ</b> እንጂ ማስተካከል (Edit) አይችሉም።</li>
+          </ul>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-sm" onclick="markDocRead()">📖 ሰነዱን አንብቤ ጨርሻለሁ (Mark Doc Read)</button>
+            <button class="btn-sm" onclick="downloadRulesDoc()">⬇ የደንብ ሰነድ አውርድ (.TXT)</button>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="agreeRulesChk" onchange="toggleRulesAgreement()">
+          <span id="t_agreeText">የመተዳደሪያ ደንቡን ሙሉ በሙሉ አንብቤ ተስማምቻለሁ።</span>
+        </label>
+
+        <button class="btn-primary" id="continueToAuthBtn" disabled onclick="goToAuthStep()">ቀጥል → ወደ Google / Gmail ማገናኛ</button>
+      </div>
+
+      <!-- STEP 2: GOOGLE / GMAIL CONNECT -->
+      <div class="card hidden" id="stepAuthCard">
+        <h2 id="t_step2Title">ደረጃ 2፡ Google / Gmail መለያ ማገናኘት</h2>
+        <p class="sub">የደንቡን ስምምነት ካረጋገጡ በኋላ የGmail ወይም Google መለያዎን ያገናኙ።</p>
+        <div class="grid-2">
+          <div class="field">
+            <label>Gmail / Google Email</label>
+            <input type="email" id="authEmail" placeholder="member.name@gmail.com">
+          </div>
+          <div class="field">
+            <label>የማረጋገጫ ዘዴ</label>
+            <select id="authProvider">
+              <option value="Google Account">Continue with Google</option>
+              <option value="Gmail Verification">Verify via Gmail</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="connectGoogleAccount()">🔗 Connect Google / Gmail &amp; Open Registration Form</button>
+      </div>
+
+      <!-- STEP 3: REGISTRATION DETAILS + FAYDA/KEBELE ID + ID PHOTO + SELFIE + PAYMENT + SCREENSHOT -->
+      <div class="card hidden" id="stepRegisterCard">
+        <h2 id="t_step3Title">ደረጃ 3፡ የአባል መረጃ፣ ፋይዳ/ቀበሌ መታወቂያ፣ ሰልፊ እና ክፍያ</h2>
+        <p class="sub">ሙሉ ስም፣ ስልክ ቁጥር፣ የፋይዳ ወይም የቀበሌ መታወቂያ ቁጥር፣ የመታወቂያ ፎቶ፣ የራስ ሰልፊ ፎቶ እና የክፍያ ደረሰኝ ያስገቡ።</p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>ሙሉ ስም (Full Name) *</label>
+            <input type="text" id="regName" placeholder="ምሳሌ፡ ኢሳይያስ ተሰማ">
+          </div>
+          <div class="field">
+            <label>ስልክ ቁጥር (Phone Number) *</label>
+            <input type="tel" id="regPhone" placeholder="+251 9...">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>የመታወቂያ አይነት *</label>
+            <select id="regIdType">
+              <option value="Fayda ID (ፋይዳ ቁጥር)">የፋይዳ መታወቂያ (Fayda ID)</option>
+              <option value="Kebele ID (የቀበሌ መታወቂያ)">የቀበሌ መታወቂያ (Kebele ID)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>የፋይዳ ቁጥር ወይም የቀበሌ መታወቂያ ቁጥር *</label>
+            <input type="text" id="regIdNumber" placeholder="የፋይዳ ወይም የቀበሌ መታወቂያ ቁጥር ያስገቡ">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>የፋይዳ ወይም የቀበሌ መታወቂያ ፎቶ *</label>
+            <input type="file" id="regIdPhoto" accept="image/*" onchange="previewImage(this, 'idPhotoPreview')">
+            <img id="idPhotoPreview" class="photo-preview" alt="ID card preview">
+          </div>
+          <div class="field">
+            <label>የራስዎ ሰልፊ ፎቶ (Selfie Photo) *</label>
+            <input type="file" id="regSelfiePhoto" accept="image/*" capture="user" onchange="previewImage(this, 'selfiePreview')">
+            <img id="selfiePreview" class="photo-preview" alt="Selfie preview">
+          </div>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+
+        <h3 style="margin:0 0 8px;font-size:15px" id="regPayTitle">💳 የመመዝገቢያ ክፍያ መፈጸሚያ (ዋጋ፡ ETB 500.00)</h3>
+        <p class="sub">የባንክ አካውንት ወይም Telebirr ይምረጡ—Copy ያድርጉ፣ ወደ Account/App ይግቡ ወይም USSD ይጠቀሙ፣ ከዚያ ደረሰኝ Screenshot ያስገቡ።</p>
+
+        <div class="grid-3" id="regPaymentMethodsGrid"></div>
+
+        <div class="grid-2" style="margin-top:14px">
+          <div class="field">
+            <label>የክፍያ ደረሰኝ Screenshot (ያስገቡ) *</label>
+            <input type="file" id="regScreenshot" accept="image/*">
+          </div>
+          <div class="field">
+            <label>የክፍያ ማጣቀሻ / Transaction Ref (አማራጭ)</label>
+            <input type="text" id="regTxRef" placeholder="ምሳሌ፡ FT26340... / Telebirr Ref">
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="submitRegistration()">📤 አረጋግጥ / Submit Registration</button>
+      </div>
+
+      <!-- STEP 4A: PENDING REGISTRATION APPROVAL LOCK SCREEN -->
+      <div class="card hidden" id="stepPendingCard">
+        <div class="lock-screen">
+          <span class="status-pill st-pending">⏳ PENDING ADMIN APPROVAL</span>
+          <h2 style="margin-top:12px">የምዝገባ ጥያቄዎ ገብቷል — ማጽደቅ በመጠባበቅ ላይ</h2>
+          <p class="sub" style="max-width:540px;margin:8px auto 16px">
+            አድሚን የመታወቂያ መረጃዎን፣ ፎቶዎችዎን እና የክፍያ ደረሰኝዎን አረጋግጠው <b>Approve</b> እስኪያደርጉ ድረስ ይጠብቃሉ። ከጸደቀ በኋላ ወደ ውስጥ ይገባሉ።
+          </p>
+          <div id="pendingSummaryBox" style="font-size:12.5px;color:#334366;margin-bottom:14px"></div>
+          <button class="btn-ghost" onclick="switchPortal('admin')">👁️ Demo: Open Site Admin to Approve Now</button>
+        </div>
+      </div>
+
+      <!-- STEP 4B: APPROVED MEMBER DASHBOARD -->
+      <div class="card hidden" id="stepApprovedDashboard">
+        <div class="news-board">
+          <div class="news-head">
+            <b>📢 የአድሚን መረጃዎች እና ማስታወቂያዎች (Admin Updates)</b>
+            <span class="readonly-tag">🔒 VIEW ONLY • ADMIN POSTED</span>
+          </div>
+          <div id="memberNewsList"></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div>
+            <span class="status-pill st-approved">✔ APPROVED ACTIVE MEMBER</span>
+            <h2 style="margin-top:8px" id="memberNameHeading"></h2>
+            <p class="sub" style="margin:0" id="memberIdentityLine"></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-sm" onclick="simulateGraceWindowPassed()">⏱️ Demo: Simulate Day 6–30 Penalty</button>
+            <button class="btn-sm" onclick="resetDemoFlow()">↺ Reset Demo</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><small>ጠቅላላ የተከፈለ (Total Paid)</small><b id="statTotalPaid" style="color:var(--ok)">ETB 0.00</b></div>
+          <div class="stat"><small>የቀረ ክፍያ (Remaining Balance)</small><b id="statRemaining" style="color:var(--brand)">ETB 0.00</b></div>
+          <div class="stat"><small>ወርሃዊ መሰረታዊ / ቀን 6–30 ቅጣት</small><b id="statMonthlyPenalty">300 / +150</b></div>
+          <div class="stat"><small>ጠቅላላ ያልተከፈለ (Due Now)</small><b id="statTotalDue" style="color:var(--bad)">ETB 0.00</b></div>
+        </div>
+
+        <h3 style="margin:0 0 8px;font-size:15px" id="t_dashTitle">የወርሃዊ ክፍያ እና የቅጣት ሰንጠረዥ (Read-Only Ledger)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ወር / Cycle</th>
+                <th>አይነት &amp; የጊዜ ሁኔታ</th>
+                <th>ቅጣት</th>
+                <th>የሚከፈል ድምር</th>
+                <th>ሁኔታ</th>
+                <th>እርምጃ</th>
+              </tr>
+            </thead>
+            <tbody id="duesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SITE ADMIN PORTAL ==================== -->
+    <div id="adminPortal" class="hidden">
+      <div class="card">
+        <h2>🛡️ 1. የአዳዲስ አባላት ምዝገባ ማጽደቂያ (Member Registrations &amp; KYC)</h2>
+        <p class="sub">የፋይዳ/ቀበሌ መታወቂያ ቁጥር፣ የመታወቂያ ፎቶ፣ የሰልፊ ፎቶ እና የመመዝገቢያ ክፍያ ደረሰኝ አረጋግጠው ያጽድቁ።</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>መታወቂያ &amp; ሰልፊ</th>
+                <th>አባል</th>
+                <th>ስልክ</th>
+                <th>የመታወቂያ ቁጥር</th>
+                <th>Gmail</th>
+                <th>ክፍያ &amp; Ref</th>
+                <th>ደረሰኝ</th>
+                <th>ሁኔታ</th>
+                <th>ውሳኔ</th>
+              </tr>
+            </thead>
+            <tbody id="adminAppsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💳 2. የወርሃዊ ክፍያ እና የቅጣት ማጽደቂያ (Payment &amp; Penalty Approvals)</h2>
+        <p class="sub">አባላት የላኩትን የወርሃዊ ክፍያ ወይም የቅጣት ደረሰኝ አይተው <b>Approve</b> ሲያደርጉ ወዲያውኑ የአባሉ ሰንጠረዥ ላይ ይመዘገባል።</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>አባል</th>
+                <th>አይነት / Cycle</th>
+                <th>ጠቅላላ ክፍያ</th>
+                <th>ዘዴ &amp; Ref</th>
+                <th>ደረሰኝ</th>
+                <th>ሁኔታ</th>
+                <th>ውሳኔ</th>
+              </tr>
+            </thead>
+            <tbody id="adminDuesApprovalBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>📢 3. አዳዲስ መረጃዎች መልቀቂያ (Post Latest Update)</h2>
+          <p class="sub">እዚህ የሚለቀቅ መረጃ በአባላት ገጽ ላይ ከላይ ይታያል (አባላት ማየት ብቻ ነው የሚችሉት)።</p>
+          <div class="field"><label>ርዕስ (Update Title)</label><input type="text" id="newsTitleInput" placeholder="ምሳሌ፡ የወርሃዊ ክፍያ እና የGrace ጊዜ ማሳሰቢያ"></div>
+          <div class="field"><label>ዝርዝር መልዕክት (Message)</label><textarea rows="3" id="newsBodyInput" placeholder="ለአባላት የሚተላለፍ አዲስ መረጃ እዚህ ይጻፉ..."></textarea></div>
+          <button class="btn-primary" onclick="postAdminAnnouncement()">📤 Publish Update to Members</button>
+        </div>
+
+        <div class="card">
+          <h2>⚙️ 4. የክፍያ፣ የግብ እና የቅጣት መቆጣጠሪያ</h2>
+          <p class="sub">የመመዝገቢያ ክፍያ፣ ወርሃዊ መዋጮ፣ የGrace ቀን፣ የ1 ጊዜ ቅጣት እና ጠቅላላ የክፍያ ግብ ያስተካክሉ።</p>
+          <div class="grid-2">
+            <div class="field"><label>Registration Fee (ETB)</label><input type="number" id="cfgRegFee" value="500"></div>
+            <div class="field"><label>Monthly Due (ETB)</label><input type="number" id="cfgMonthlyFee" value="300"></div>
+            <div class="field"><label>Grace Period End Day (1–28)</label><input type="number" id="cfgGraceDay" value="5"></div>
+            <div class="field"><label>One-Time Penalty (ETB)</label><input type="number" id="cfgPenaltyFee" value="150"></div>
+            <div class="field"><label>Member Target / Goal (ETB)</label><input type="number" id="cfgTargetAmount" value="10000"></div>
+          </div>
+          <button class="btn-primary" onclick="saveAdminConfig()">💾 Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MONTHLY PAYMENT PROOF SUBMISSION MODAL -->
+  <div class="modal-bg" id="payModalBg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0;font-family:Manrope,sans-serif;font-size:16px" id="payModalTitle">💳 ወርሃዊ ክፍያ መላኪያ</h3>
+        <button class="btn-sm" onclick="closePayModal()">×</button>
+      </div>
+      <p class="sub" id="payModalSub"></p>
+
+      <div id="modalAccountsList" style="margin-bottom:12px"></div>
+
+      <div class="field">
+        <label>የመረጡት የመክፈያ ዘዴ / ባንክ</label>
+        <select id="modalPayMethod"></select>
+      </div>
+      <div class="field">
+        <label>የክፍያ Screenshot (ግዴታ) *</label>
+        <input type="file" id="modalPayScreenshot" accept="image/*">
+      </div>
+      <div class="field">
+        <label>Transaction Ref (አማራጭ)</label>
+        <input type="text" id="modalPayRef" placeholder="ምሳሌ፡ FT26340... / Ref">
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn-sm" onclick="closePayModal()">Cancel</button>
+        <button class="btn-primary" onclick="submitMonthlyPaymentProof()">📤 Submit Payment for Approval</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE PREVIEW LIGHTBOX FOR ADMINS -->
+  <div class="lightbox-bg" id="imgLightboxBg" onclick="if(event.target===this)closeImagePreview()">
+    <div class="lightbox-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <b id="imgLightboxTitle" style="font-family:Manrope,sans-serif;font-size:14px;color:var(--ink)">የደረሰኝ / ፎቶ እይታ</b>
+        <button class="btn-sm" onclick="closeImagePreview()">✕ ዝጋ (Close)</button>
+      </div>
+      <img id="imgLightboxImg" src="" alt="Full Receipt Preview">
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "afoosha_tokkummaa_portal_v4";
+    const SUPABASE_URL = "https://jprjjkqhmemqpguzzcov.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_P1CWyGPKYGlFOc12skE4xw__EU54PMv";
+    const SB_STATE_ID = "afoosha_tokkummaa_v4_main";
+    const sbClient = (window.supabase && SUPABASE_URL.startsWith("https://"))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+    let _isApplyingRemote = false;
+    function deepClone(obj) {
+      if (typeof structuredClone === "function") {
+        try { return structuredClone(obj); } catch (_) {}
+      }
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    const SAMPLE_FACE_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" rx="24" fill="#dbeafe"/><circle cx="80" cy="60" r="28" fill="#1d5fd6"/><path d="M32 142c6-26 26-38 48-38s42 12 48 38" fill="#1d5fd6"/></svg>`);
+    const SAMPLE_ID_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 240 150"><rect width="240" height="150" rx="14" fill="#eef6ff" stroke="#1d5fd6" stroke-width="2"/><rect x="16" y="18" width="208" height="28" rx="6" fill="#1d5fd6"/><text x="120" y="37" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">FAYDA / KEBELE ID CARD</text><text x="24" y="72" font-family="Arial" font-size="11" fill="#0f172a">ID No: FYD-88492019</text><text x="24" y="96" font-family="Arial" font-size="11" fill="#334155">Verified Identity Document</text></svg>`);
+    const SAMPLE_RECEIPT_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="420" viewBox="0 0 320 420"><rect width="320" height="420" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/><rect x="20" y="22" width="280" height="54" rx="10" fill="#159969"/><text x="160" y="55" font-family="Arial" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">PAYMENT RECEIPT VERIFIED</text><text x="32" y="112" font-family="Arial" font-size="14" font-weight="bold" fill="#0f172a">Merchant: Afoosha Tokkummaa</text><text x="32" y="142" font-family="Arial" font-size="13" fill="#334155">Amount Paid: ETB 500.00</text><text x="32" y="170" font-family="Arial" font-size="13" fill="#334155">Ref No: TB882910</text><text x="32" y="198" font-family="Arial" font-size="13" fill="#334155">Status: SUCCESSFUL</text><line x1="28" y1="224" x2="292" y2="224" stroke="#cbd5e1" stroke-dasharray="6 4"/><text x="160" y="264" font-family="Arial" font-size="12" fill="#64748b" text-anchor="middle">Sample Receipt Preview (Admin View)</text></svg>`);
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = (err) => reject(err);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openImagePreview(src, title) {
+      if (!src) return showToast("ምስል አልተገኘም።");
+      document.getElementById("imgLightboxImg").src = src;
+      document.getElementById("imgLightboxTitle").textContent = title || "የደረሰኝ / ፎቶ እይታ";
+      document.getElementById("imgLightboxBg").classList.add("open");
+    }
+
+    function closeImagePreview() {
+      document.getElementById("imgLightboxBg").classList.remove("open");
+      document.getElementById("imgLightboxImg").src = "";
+    }
+
+    const defaultState = {
+      lang: "am",
+      docRead: false,
+      rulesAgreed: false,
+      googleConnected: false,
+      email: "",
+      provider: "Google Account",
+      selectedPayMethod: "Telebirr",
+      activeDueIdForModal: null,
+      config: { regFee: 500, monthlyFee: 300, graceDay: 5, penaltyFee: 150, targetAmount: 10000 },
+      paymentAccounts: [
+        { method: "Telebirr", label: "Telebirr Wallet / Account", acct: "0989997064", ussd: "*127#", appUrl: "telebirr://pay" },
+        { method: "CBE", label: "Commercial Bank of Ethiopia", acct: "1000456789123", ussd: "*889#", appUrl: "cbe://pay" },
+        { method: "Awash Bank", label: "Awash Bank Account", acct: "01320044551100", ussd: "*901#", appUrl: "awash://pay" }
+      ],
+      announcements: [
+        {
+          id: "n1",
+          title: "የክፍያ ጊዜ እና የቅጣት መረጃ",
+          body: "ወርሃዊ ክፍያ ከ1–5ኛ ቀን በማለፊያ ጊዜ (Grace) ይከፈላል፤ ቀኑ ካለፈ (ከ6–30) አንድ ጊዜ ብቻ የቅጣት ክፍያ ይታከላል። ወርሃዊ ክፍያ እና የቅጣት ደረሰኝ ሲልኩ Admin ሲያጸድቅ ወዲያውኑ በቴብሉ ውስጥ ይመዘገባል።",
+          date: "Posted by Admin • View Only"
+        }
+      ],
+      applications: [
+        {
+          id: "app-seed-1",
+          fullName: "Abebe Kebede",
+          phone: "+251 911 234567",
+          idType: "Fayda ID (ፋይዳ ቁጥር)",
+          idNumber: "FYD-88492019",
+          email: "abebe.k@gmail.com",
+          payMethod: "Telebirr",
+          txRef: "TB882910",
+          idPhotoDataUrl: SAMPLE_ID_SVG,
+          faceDataUrl: SAMPLE_FACE_SVG,
+          screenshotDataUrl: SAMPLE_RECEIPT_SVG,
+          status: "pending_approval"
+        }
+      ],
+      currentUserApp: null,
+      dues: [
+        { id: "d1", cycle: "Meskerem (1–5 Grace)", kind: "ወርሃዊ ክፍያ • ቀን 1–5 (Grace)", base: 300, penalty: 0, overdue: false, status: "paid", method: "Telebirr", ref: "TB10921", screenshotDataUrl: SAMPLE_RECEIPT_SVG },
+        { id: "d2", cycle: "Tikimt (ቀን 6–30 Passed)", kind: "ወርሃዊ ክፍያ • ቀን 6–30 (ቀን አልፏል)", base: 300, penalty: 150, overdue: true, status: "overdue", method: "", ref: "", screenshotDataUrl: "" },
+        { id: "d3", cycle: "Hidar (ቀን 1–5 Grace)", kind: "ወርሃዊ ክፍያ • ቀን 1–5 (Grace)", base: 300, penalty: 0, overdue: false, status: "unpaid", method: "", ref: "", screenshotDataUrl: "" }
+      ]
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return deepClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...deepClone(defaultState),
+          ...parsed,
+          config: { ...defaultState.config, ...(parsed.config || {}) }
+        };
+      } catch (err) {
+        console.warn("Saved state load fallback:", err);
+        return deepClone(defaultState);
+      }
+    }
+
+    async function pushToSupabase(payloadObj) {
+      if (!sbClient || _isApplyingRemote) return;
+      try {
+        const { error } = await sbClient
+          .from("kora_system_state")
+          .upsert({ id: SB_STATE_ID, payload: payloadObj, updated_at: new Date().toISOString() }, { onConflict: "id" });
+        if (error) console.warn("Supabase upsert warning:", error.message);
+      } catch (err) {
+        console.warn("Supabase push failed:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Storage save warning:", err);
+        showToast("የፎቶ መጠን ስለበዛ በዚህ አሳሽ ብቻ በጊዜያዊ ተይዟል።");
+      }
+      pushToSupabase(state);
+    }
+
+    async function pullFromSupabase() {
+      if (!sbClient) return;
+      try {
+        const { data, error } = await sbClient
+          .from("kora_system_state")
+          .select("payload")
+          .eq("id", SB_STATE_ID)
+          .maybeSingle();
+        if (error || !data || !data.payload) return;
+        _isApplyingRemote = true;
+        state = {
+          ...deepClone(defaultState),
+          ...data.payload,
+          config: { ...defaultState.config, ...(data.payload.config || {}) }
+        };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        document.getElementById("cfgRegFee").value = state.config.regFee;
+        document.getElementById("cfgMonthlyFee").value = state.config.monthlyFee;
+        document.getElementById("cfgGraceDay").value = state.config.graceDay;
+        document.getElementById("cfgPenaltyFee").value = state.config.penaltyFee;
+        document.getElementById("cfgTargetAmount").value = state.config.targetAmount;
+        applyLang();
+        refreshMemberView();
+        if (!document.getElementById("adminPortal").classList.contains("hidden")) {
+          renderAdminTable();
+          renderAdminDuesApprovalTable();
+        }
+      } catch (err) {
+        console.warn("Supabase pull warning:", err);
+      } finally {
+        _isApplyingRemote = false;
+      }
+    }
+
+    let state = loadSavedState();
+
+    const i18n = {
+      am: {
+        brandSub: "ራሱን የቻለ የአፎሻ (እድር) የአባላት እና የክፍያ ገጽ • v4",
+        step1Title: "ደረጃ 1፡ የመተዳደሪያ ደንብ ማንበብ እና መስማማት (ግዴታ)",
+        agreeText: "የመተዳደሪያ ደንቡን ሙሉ በሙሉ አንብቤ ተስማምቻለሁ።",
+        step2Title: "ደረጃ 2፡ Google / Gmail መለያ ማገናኘት",
+        step3Title: "ደረጃ 3፡ የአባል መረጃ፣ ፋይዳ/ቀበሌ መታወቂያ፣ ሰልፊ እና ክፍያ",
+        dashTitle: "የወርሃዊ ክፍያ እና የቅጣት ሰንጠረዥ (Read-Only Ledger)"
+      },
+      om: {
+        brandSub: "Marsariitii Afoosha (Iddir) • v4",
+        step1Title: "Sadarkaa 1ffaa: Seera Dubbisuu fi Walii Galuu (Dirqama)",
+        agreeText: "Seera bu'uuraa guutummaatti dubbisee walii galeera.",
+        step2Title: "Sadarkaa 2ffaa: Herrega Gmail / Google Walqabsiisuu",
+        step3Title: "Sadarkaa 3ffaa: Odeeffannoo, Eenyummaa Faydaa/Ganda, Selfie fi Kaffaltii",
+        dashTitle: "Gabatee Buusii Ji'aa fi Adabbii (Read-Only)"
+      },
+      en: {
+        brandSub: "Independent Member & Payment Portal • v4",
+        step1Title: "Step 1: Read & Accept Rules Document (Mandatory)",
+        agreeText: "I have read and agree to the Afoosha Tokkummaa Rules & Bylaws.",
+        step2Title: "Step 2: Connect Gmail / Google Account",
+        step3Title: "Step 3: Member Info, Fayda/Kebele ID, Selfie & Payment",
+        dashTitle: "Monthly Contributions & Penalty Table (Read-Only)"
+      }
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function applyLang() {
+      const dict = i18n[state.lang] || i18n.am;
+      Object.entries(dict).forEach(([k, v]) => {
+        const node = document.getElementById("t_" + k);
+        if (node) node.textContent = v;
+      });
+      document.getElementById("regFeeDisplay").textContent = `ETB ${state.config.regFee.toFixed(2)}`;
+      document.getElementById("regPayTitle").textContent = `💳 የመመዝገቢያ ክፍያ መፈጸሚያ (ዋጋ፡ ETB ${state.config.regFee.toFixed(2)})`;
+      document.getElementById("t_monthlyFeeLabel").textContent =
+        `ወርሃዊ፡ ETB ${state.config.monthlyFee.toFixed(2)} • የ1 ጊዜ ቅጣት (ቀን ${state.config.graceDay + 1}–30)፡ ETB ${state.config.penaltyFee.toFixed(2)}`;
+      document.getElementById("statMonthlyPenalty").textContent =
+        `${state.config.monthlyFee} / +${state.config.penaltyFee}`;
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      applyLang();
+    });
+
+    function switchPortal(tab) {
+      document.getElementById("memberPortal").classList.toggle("hidden", tab !== "member");
+      document.getElementById("adminPortal").classList.toggle("hidden", tab !== "admin");
+      document.getElementById("navMemberBtn").classList.toggle("active", tab === "member");
+      document.getElementById("navAdminBtn").classList.toggle("active", tab === "admin");
+      if (tab === "admin") {
+        renderAdminTable();
+        renderAdminDuesApprovalTable();
+      }
+      refreshMemberView();
+    }
+
+    function markDocRead() {
+      state.docRead = true;
+      toggleRulesAgreement();
+      showToast("የመተዳደሪያ ደንብ ማንበብዎ ተመዝግቧል። አሁን ከታች ያለውን ሳጥን ምልክት ያድርጉ።");
+    }
+
+    function downloadRulesDoc() {
+      const text = [
+        "AFOOSHA TOKKUMMAA — BYLAWS & RULES",
+        "1. Grace period applies first (e.g., day 1-5); after grace period (e.g., day 6-30), one-time penalty applies once (e.g., 300 + 150 = 450).",
+        "2. Each payment method supports Copy account, Account/App launch, or USSD (*127# / *889# / *901#) fallback.",
+        "3. Registration and monthly/penalty payments require receipt screenshot + Admin approval before updating the member ledger."
+      ].join("\n");
+      const blob = new Blob([text], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Afoosha_Tokkummaa_Rules.txt";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function toggleRulesAgreement() {
+      const checked = document.getElementById("agreeRulesChk").checked;
+      state.rulesAgreed = checked;
+      document.getElementById("continueToAuthBtn").disabled = !(checked && state.docRead);
+      if (checked && !state.docRead) showToast("እባክዎ መጀመሪያ 'ሰነዱን አንብቤ ጨርሻለሁ' የሚለውን ይጫኑ።");
+    }
+
+    function goToAuthStep() {
+      if (!state.docRead || !state.rulesAgreed) return showToast("መጀመሪያ ደንቡን አንብበው መስማማትዎን ያረጋግጡ።");
+      document.getElementById("stepAuthCard").classList.remove("hidden");
+      document.getElementById("stepAuthCard").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function connectGoogleAccount() {
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email || !email.includes("@")) return showToast("እባክዎ ትክክለኛ የGmail / Google ኢሜይል ያስገቡ።");
+      state.email = email;
+      state.provider = document.getElementById("authProvider").value;
+      state.googleConnected = true;
+      renderPaymentCards("regPaymentMethodsGrid");
+      document.getElementById("stepRegisterCard").classList.remove("hidden");
+      showToast(`${email} ከ${state.provider} ጋር ተገናኝቷል።`);
+    }
+
+    function previewImage(input, imgId) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById(imgId);
+        img.src = e.target.result;
+        img.classList.add("show");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function copyAcct(num, method) {
+      navigator.clipboard?.writeText(num).catch(() => {});
+      state.selectedPayMethod = method;
+      ["modalPayMethod"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) sel.value = method;
+      });
+      showToast(`${method} አካውንት (${num}) Copy ተደርጓል።`);
+    }
+
+    function launchAccountOrUssd(method, acct, ussd, appUrl) {
+      state.selectedPayMethod = method;
+      ["modalPayMethod"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) sel.value = method;
+      });
+      showToast(`${method} (${acct}) እየተከፈተ ነው — App ከሌለ USSD ${ussd} ይጠቀሙ።`);
+      try {
+        window.location.href = appUrl;
+      } catch (err) {
+        console.warn("App deep-link fallback to USSD:", err);
+        window.location.href = `tel:${encodeURIComponent(ussd)}`;
+      }
+    }
+
+    function renderPaymentCards(targetId) {
+      const wrap = document.getElementById(targetId);
+      wrap.innerHTML = state.paymentAccounts.map(acc => `
+        <div class="pay-card">
+          <b>${acc.method}</b>
+          <span>${acc.label}</span>
+          <div class="acct-row">
+            <span class="acct-num">${acc.acct}</span>
+            <button type="button" class="btn-sm" onclick="copyAcct('${acc.acct}', '${acc.method}')">📋 Copy</button>
+          </div>
+          <div class="pay-actions">
+            <button type="button" class="btn-ok" onclick="launchAccountOrUssd('${acc.method}', '${acc.acct}', '${acc.ussd}', '${acc.appUrl}')">📲 ወደ Account / App</button>
+            <a class="ussd-chip" href="tel:${encodeURIComponent(acc.ussd)}" onclick="state.selectedPayMethod='${acc.method}'">☎ USSD: ${acc.ussd}</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function submitRegistration() {
+      const fullName = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const idType = document.getElementById("regIdType").value;
+      const idNumber = document.getElementById("regIdNumber").value.trim();
+      const idFile = document.getElementById("regIdPhoto").files[0];
+      const selfieFile = document.getElementById("regSelfiePhoto").files[0];
+      const shotFile = document.getElementById("regScreenshot").files[0];
+      const txRef = document.getElementById("regTxRef").value.trim() || ("PAY-" + Math.floor(1000 + Math.random() * 9000));
+
+      if (!fullName || !phone || !idNumber) return showToast("እባክዎ ሙሉ ስም፣ ስልክ ቁጥር እና የፋይዳ/ቀበሌ መታወቂያ ቁጥር ያስገቡ።");
+      if (!idFile) return showToast("እባክዎ የፋይዳ ወይም የቀበሌ መታወቂያ ፎቶ ያስገቡ።");
+      if (!selfieFile) return showToast("እባክዎ የራስዎን ሰልፊ ፎቶ ያስገቡ።");
+      if (!shotFile) return showToast("እባክዎ የክፍያ ደረሰኝ Screenshot ያስገቡ።");
+
+      const [idPhotoDataUrl, faceDataUrl, screenshotDataUrl] = await Promise.all([
+        readFileAsDataURL(idFile),
+        readFileAsDataURL(selfieFile),
+        readFileAsDataURL(shotFile)
+      ]);
+
+      const appRecord = {
+        id: "app-" + Date.now(),
+        fullName,
+        phone,
+        idType,
+        idNumber,
+        email: state.email || "member@gmail.com",
+        payMethod: state.selectedPayMethod,
+        txRef,
+        idPhotoDataUrl,
+        faceDataUrl,
+        screenshotDataUrl,
+        status: "pending_approval"
+      };
+      state.applications.unshift(appRecord);
+      state.currentUserApp = appRecord;
+      saveState();
+      refreshMemberView();
+      showToast("የምዝገባ ጥያቄዎ ገብቷል — አድሚን አረጋግጦ Approve እስኪያደርግ ይጠብቁ።");
+    }
+
+    function refreshMemberView() {
+      const app = state.currentUserApp;
+      const isApproved = app && app.status === "approved";
+      const isPending = app && app.status === "pending_approval";
+
+      document.getElementById("stepRulesCard").classList.toggle("hidden", Boolean(app));
+      document.getElementById("stepAuthCard").classList.toggle("hidden", Boolean(app) || !state.rulesAgreed || !state.docRead);
+      document.getElementById("stepRegisterCard").classList.toggle("hidden", Boolean(app) || !state.googleConnected);
+
+      document.getElementById("stepPendingCard").classList.toggle("hidden", !isPending);
+      document.getElementById("stepApprovedDashboard").classList.toggle("hidden", !isApproved);
+
+      if (isPending) {
+        document.getElementById("pendingSummaryBox").innerHTML =
+          `<b>አባል፡</b> ${app.fullName} • <b>${app.idType}፡</b> ${app.idNumber} • <b>ክፍያ፡</b> ${app.payMethod} (ETB ${state.config.regFee}) • <b>Ref:</b> ${app.txRef}`;
+      }
+      if (isApproved) {
+        document.getElementById("memberNameHeading").textContent = `አባል፡ ${app.fullName}`;
+        document.getElementById("memberIdentityLine").textContent =
+          `ስልክ፡ ${app.phone} • ${app.idType}፡ ${app.idNumber} • ${app.email}`;
+        renderMemberAnnouncements();
+        renderDuesTable();
+      }
+    }
+
+    function renderMemberAnnouncements() {
+      const box = document.getElementById("memberNewsList");
+      box.innerHTML = state.announcements.map(n => `
+        <div class="news-item">
+          <b>${n.title}</b>
+          <p>${n.body}</p>
+          <small>${n.date}</small>
+        </div>
+      `).join("");
+    }
+
+    function openPayModal(dueId) {
+      const due = state.dues.find(x => x.id === dueId);
+      if (!due) return;
+      state.activeDueIdForModal = dueId;
+      const total = due.base + due.penalty;
+      document.getElementById("payModalTitle").textContent =
+        `💳 ${due.cycle} — ሂሳብ፡ ETB ${total.toFixed(2)} (${due.penalty > 0 ? `${due.base} + ${due.penalty} ቅጣት` : "በGrace ጊዜ"})`;
+      document.getElementById("payModalSub").textContent =
+        "አካውንት ይምረጡ—Copy ያድርጉ፣ ወደ Account/App ይግቡ ወይም USSD ይጠቀሙ፣ ከዚያ Screenshot አስገብተው Submit ይበሉ።";
+
+      document.getElementById("modalAccountsList").innerHTML = state.paymentAccounts.map(a => `
+        <div class="pay-card" style="margin-bottom:8px">
+          <b>${a.method}</b>
+          <span>${a.label}</span>
+          <div class="acct-row">
+            <span class="acct-num">${a.acct}</span>
+            <button type="button" class="btn-sm" onclick="copyAcct('${a.acct}', '${a.method}')">📋 Copy</button>
+          </div>
+          <div class="pay-actions">
+            <button type="button" class="btn-ok" onclick="launchAccountOrUssd('${a.method}', '${a.acct}', '${a.ussd}', '${a.appUrl}')">📲 ወደ Account / App</button>
+            <a class="ussd-chip" href="tel:${encodeURIComponent(a.ussd)}" onclick="state.selectedPayMethod='${a.method}'">☎ USSD: ${a.ussd}</a>
+          </div>
+        </div>
+      `).join("");
+
+      const sel = document.getElementById("modalPayMethod");
+      sel.innerHTML = state.paymentAccounts.map(a =>
+        `<option value="${a.method}">${a.method} (${a.acct} • ${a.ussd})</option>`
+      ).join("");
+      sel.value = state.selectedPayMethod;
+
+      document.getElementById("modalPayScreenshot").value = "";
+      document.getElementById("modalPayRef").value = "";
+      document.getElementById("payModalBg").classList.add("open");
+    }
+
+    function closePayModal() {
+      document.getElementById("payModalBg").classList.remove("open");
+    }
+
+    async function submitMonthlyPaymentProof() {
+      const due = state.dues.find(x => x.id === state.activeDueIdForModal);
+      if (!due) return;
+      const shot = document.getElementById("modalPayScreenshot").files[0];
+      if (!shot) return showToast("እባክዎ የክፍያ ደረሰኝ Screenshot ያስገቡ።");
+
+      const screenshotDataUrl = await readFileAsDataURL(shot);
+      due.status = "pending_approval";
+      due.method = document.getElementById("modalPayMethod").value;
+      due.ref = document.getElementById("modalPayRef").value.trim() || ("PROOF-" + Math.floor(1000 + Math.random() * 9000));
+      due.screenshotDataUrl = screenshotDataUrl;
+
+      saveState();
+      closePayModal();
+      renderDuesTable();
+      showToast(`የ${due.cycle} ክፍያ ደረሰኝ ገብቷል — Admin እስኪያጸድቀው ይጠብቃል።`);
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("adminAppsBody");
+      tbody.innerHTML = state.applications.map((a, idx) => {
+        const idSrc = a.idPhotoDataUrl || SAMPLE_ID_SVG;
+        const faceSrc = a.faceDataUrl || SAMPLE_FACE_SVG;
+        const shotSrc = a.screenshotDataUrl || SAMPLE_RECEIPT_SVG;
+        return `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <img class="thumb-img" src="${idSrc}" alt="ID Card" title="የመታወቂያ ፎቶ" onclick="openImagePreview(state.applications[${idx}].idPhotoDataUrl || SAMPLE_ID_SVG, decodeURIComponent('${encodeURIComponent(a.fullName + ' — የመታወቂያ ፎቶ')}'))">
+              <img class="thumb-img" src="${faceSrc}" alt="Selfie" title="ሰልፊ ፎቶ" onclick="openImagePreview(state.applications[${idx}].faceDataUrl || SAMPLE_FACE_SVG, decodeURIComponent('${encodeURIComponent(a.fullName + ' — የሰልፊ ፎቶ')}'))">
+            </div>
+          </td>
+          <td><b>${a.fullName}</b></td>
+          <td>${a.phone}</td>
+          <td><b>${a.idType || "ID"}</b><br><small>${a.idNumber || "—"}</small></td>
+          <td>${a.email}</td>
+          <td>${a.payMethod} (${a.txRef})</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <img class="thumb-img" src="${shotSrc}" alt="Receipt" onclick="openImagePreview(state.applications[${idx}].screenshotDataUrl || SAMPLE_RECEIPT_SVG, decodeURIComponent('${encodeURIComponent(a.fullName + ' — የመመዝገቢያ ደረሰኝ (' + a.txRef + ')')}'))">
+              <button type="button" class="btn-sm" onclick="openImagePreview(state.applications[${idx}].screenshotDataUrl || SAMPLE_RECEIPT_SVG, decodeURIComponent('${encodeURIComponent(a.fullName + ' — የመመዝገቢያ ደረሰኝ (' + a.txRef + ')')}'))">🖼️ እይ</button>
+            </div>
+          </td>
+          <td><span class="status-pill ${a.status === 'approved' ? 'st-approved' : 'st-pending'}">${a.status}</span></td>
+          <td>
+            ${a.status !== "approved"
+              ? `<button class="btn-ok" onclick="approveApplication('${a.id}')">✔ Approve</button>`
+              : `<span style="color:var(--ok);font-weight:700">Approved</span>`}
+          </td>
+        </tr>
+      `}).join("");
+    }
+
+    function renderAdminDuesApprovalTable() {
+      const tbody = document.getElementById("adminDuesApprovalBody");
+      const memberName = state.currentUserApp ? state.currentUserApp.fullName : "Active Member";
+      tbody.innerHTML = state.dues.map((d, idx) => {
+        const total = d.base + d.penalty;
+        const badge = d.status === "paid"
+          ? `<span class="status-pill st-approved">Paid</span>`
+          : d.status === "pending_approval"
+            ? `<span class="status-pill st-pending">⏳ Waiting Approval</span>`
+            : d.status === "overdue"
+              ? `<span class="status-pill st-overdue">Overdue</span>`
+              : `<span class="status-pill st-pending">Unpaid</span>`;
+
+        const receiptCell = d.screenshotDataUrl
+          ? `<div style="display:flex;align-items:center;gap:8px">
+               <img class="thumb-img" src="${d.screenshotDataUrl}" alt="Receipt" onclick="openImagePreview(state.dues[${idx}].screenshotDataUrl, decodeURIComponent('${encodeURIComponent(memberName + ' — ' + d.cycle + ' ደረሰኝ')}'))">
+               <button type="button" class="btn-sm" onclick="openImagePreview(state.dues[${idx}].screenshotDataUrl, decodeURIComponent('${encodeURIComponent(memberName + ' — ' + d.cycle + ' ደረሰኝ')}'))">🖼️ ደረሰኝ እይ</button>
+             </div>`
+          : `<span style="color:var(--muted);font-size:11.5px">ምስል አልተላከም</span>`;
+
+        const btn = d.status === "pending_approval"
+          ? `<button class="btn-ok" onclick="approveMonthlyDue('${d.id}')">✔ Approve</button>`
+          : d.status === "paid"
+            ? `<span style="color:var(--ok);font-weight:700">Posted to Table</span>`
+            : `<span style="color:var(--muted);font-size:11.5px">No proof submitted</span>`;
+
+        return `
+          <tr>
+            <td><b>${memberName}</b></td>
+            <td>${d.cycle} <br><small style="color:var(--muted)">${d.kind || ""}</small></td>
+            <td>ETB ${total.toFixed(2)}</td>
+            <td>${d.method ? `${d.method} • ${d.ref}` : "—"}</td>
+            <td>${receiptCell}</td>
+            <td>${badge}</td>
+            <td>${btn}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function approveApplication(id) {
+      const target = state.applications.find(x => x.id === id);
+      if (!target) return;
+      target.status = "approved";
+      if (state.currentUserApp && state.currentUserApp.id === id) {
+        state.currentUserApp.status = "approved";
+      }
+      saveState();
+      renderAdminTable();
+      refreshMemberView();
+      showToast(`${target.fullName} ጸድቋል! አሁን ወደ ውስጥ ይገባል።`);
+    }
+
+    function approveMonthlyDue(dueId) {
+      const due = state.dues.find(x => x.id === dueId);
+      if (!due) return;
+      due.status = "paid";
+      due.overdue = false;
+      saveState();
+      renderAdminDuesApprovalTable();
+      renderDuesTable();
+      showToast(`የ${due.cycle} ጸድቋል — ወዲያውኑ በሰንጠረዥ ላይ Paid ሆኖ ተመዝግቧል!`);
+    }
+
+    function postAdminAnnouncement() {
+      const title = document.getElementById("newsTitleInput").value.trim();
+      const body = document.getElementById("newsBodyInput").value.trim();
+      if (!title || !body) return showToast("እባክዎ ርዕስ እና መልዕክት ያስገቡ።");
+      state.announcements.unshift({
+        id: "n-" + Date.now(),
+        title,
+        body,
+        date: "Just now • Posted by Admin"
+      });
+      document.getElementById("newsTitleInput").value = "";
+      document.getElementById("newsBodyInput").value = "";
+      saveState();
+      renderMemberAnnouncements();
+      showToast("አዲሱ መረጃ ተለቋል — አባላት ከላይ ማየት ይችላሉ (Edit ማድረግ አይችሉም)።");
+    }
+
+    function saveAdminConfig() {
+      state.config.regFee = Number(document.getElementById("cfgRegFee").value) || 500;
+      state.config.monthlyFee = Number(document.getElementById("cfgMonthlyFee").value) || 300;
+      state.config.graceDay = Number(document.getElementById("cfgGraceDay").value) || 5;
+      state.config.penaltyFee = Number(document.getElementById("cfgPenaltyFee").value) || 150;
+      state.config.targetAmount = Number(document.getElementById("cfgTargetAmount").value) || 10000;
+      state.dues.forEach(d => {
+        if (!d.kind || d.kind.includes("ወርሃዊ")) {
+          d.base = state.config.monthlyFee;
+          if (d.overdue && d.status !== "paid") d.penalty = state.config.penaltyFee;
+        }
+      });
+      saveState();
+      applyLang();
+      renderDuesTable();
+      showToast("የክፍያ፣ የግብ እና የቅጣት መጠኖች ተቀምጠዋል።");
+    }
+
+    function simulateGraceWindowPassed() {
+      const nextDue = state.dues.find(d => d.status === "unpaid");
+      if (nextDue) {
+        nextDue.overdue = true;
+        nextDue.status = "overdue";
+        nextDue.penalty = state.config.penaltyFee;
+        nextDue.kind = `ወርሃዊ ክፍያ • ቀን ${state.config.graceDay + 1}–30 (ቀን አልፏል)`;
+        saveState();
+        renderDuesTable();
+        showToast(`${nextDue.cycle} — የ${state.config.graceDay} ቀን Grace አልፏል! የ1 ጊዜ ቅጣት ETB ${nextDue.penalty} ታክሎ ሂሳቡ ETB ${nextDue.base + nextDue.penalty} ሆኗል።`);
+      } else {
+        showToast("የቅጣት ማስመሰያ የሚሆን ያልተከፈለ ወር የለም።");
+      }
+    }
+
+    function renderDuesTable() {
+      const tbody = document.getElementById("duesTableBody");
+      let totalUnpaid = 0;
+      let totalPaid = 0;
+
+      tbody.innerHTML = state.dues.map(d => {
+        const total = d.base + d.penalty;
+        if (d.status === "paid") {
+          totalPaid += total;
+        } else {
+          totalUnpaid += total;
+        }
+
+        let badge = "";
+        let actionCell = "";
+
+        if (d.status === "paid") {
+          badge = `<span class="status-pill st-approved">✔ Paid (Approved)</span>`;
+          actionCell = `<span style="color:var(--ok);font-weight:700;font-size:11.5px">Verified (${d.method || "Receipt"})</span>`;
+        } else if (d.status === "pending_approval") {
+          badge = `<span class="status-pill st-pending">⏳ Waiting Approval</span>`;
+          actionCell = `<button class="btn-sm" onclick="switchPortal('admin')">👁️ Admin Approval Pending</button>`;
+        } else if (d.status === "overdue") {
+          badge = `<span class="status-pill st-overdue">ቀን አልፏል • ቅጣት ታክሏል</span>`;
+          actionCell = `<button class="btn-ok" onclick="openPayModal('${d.id}')">💳 ክፈል (ETB ${total})</button>`;
+        } else {
+          badge = `<span class="status-pill st-pending">በGrace ጊዜ (Unpaid)</span>`;
+          actionCell = `<button class="btn-ok" onclick="openPayModal('${d.id}')">💳 ክፈል (ETB ${total})</button>`;
+        }
+
+        const calcBreakdown = d.penalty > 0
+          ? `<b>ETB ${total.toFixed(2)}</b> <small style="color:var(--muted)">(${d.base} + ${d.penalty})</small>`
+          : `<b>ETB ${total.toFixed(2)}</b>`;
+
+        return `
+          <tr>
+            <td><b>${d.cycle}</b></td>
+            <td>${d.kind || "—"}</td>
+            <td style="color:${d.penalty > 0 ? 'var(--bad)' : 'inherit'}">${d.penalty > 0 ? `ETB ${d.penalty.toFixed(2)} (1x)` : "—"}</td>
+            <td>${calcBreakdown}</td>
+            <td>${badge}</td>
+            <td>${actionCell}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const remaining = Math.max(state.config.targetAmount - totalPaid, 0);
+      document.getElementById("statTotalPaid").textContent = `ETB ${totalPaid.toFixed(2)}`;
+      document.getElementById("statRemaining").textContent = `ETB ${remaining.toFixed(2)}`;
+      document.getElementById("statTotalDue").textContent = `ETB ${totalUnpaid.toFixed(2)}`;
+    }
+
+    function resetDemoFlow() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = deepClone(defaultState);
+      document.getElementById("agreeRulesChk").checked = false;
+      document.getElementById("continueToAuthBtn").disabled = true;
+      refreshMemberView();
+      showToast("Demo flow reset.");
+    }
+
+    document.getElementById("cfgRegFee").value = state.config.regFee;
+    document.getElementById("cfgMonthlyFee").value = state.config.monthlyFee;
+    document.getElementById("cfgGraceDay").value = state.config.graceDay;
+    document.getElementById("cfgPenaltyFee").value = state.config.penaltyFee;
+    document.getElementById("cfgTargetAmount").value = state.config.targetAmount;
+    applyLang();
+    refreshMemberView();
+    if (sbClient) {
+      pullFromSupabase();
+      setInterval(pullFromSupabase, 6000);
+    }
+  </script>
+</body>
+</html>
